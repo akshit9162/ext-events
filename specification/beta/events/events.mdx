@@ -851,6 +851,8 @@ An agent woken by an event often acts on the system the event came from: it repl
 
 **Servers.** If an agent is likely to act on the resource an event type reports on, the event type SHOULD offer an argument in its `inputSchema` that leaves out occurrences caused by the subscribing principal, such as `includeOwnComments` on an `issue.commented` event type. The argument's description SHOULD say whether those occurrences are included by default. The server knows which principal a subscription runs as, so it can filter before anything is delivered.
 
+One principal is often shared by several clients, such as a coding agent, an IDE extension and a chat app signed in to the same account. Leaving out everything that principal caused then also hides what the person's other agents wrote, which a client may need to see. When the server can tell which client made a change, for example from a client or agent name sent with each tool call, the argument MAY leave out only that client's occurrences. Otherwise a client that shares its principal with others should include its own occurrences and recognize its writes itself, for example by keeping a list of what it wrote.
+
 **Clients.** That argument does not stop two agents that answer each other, because each one's comment belongs to someone else. A client that starts unattended work from occurrences SHOULD limit how often one subscription can do so, and SHOULD tell the user when it reaches the limit.
 
 ### Governance
